@@ -8,57 +8,56 @@
 
 **-Tạo thân của package**
 
- `create or replace package body crypt_util  `
-`as         `
-         
-    `function crypt (p_str in varchar2, p_key in raw)  `
-         `return raw  `
-    `as  `
-        `l_data    varchar2(255);  `
-        `l_datar   raw(255);  `
-        `l_retval  raw(255);  `
-    `begin  `
+ `create or replace package body crypt_util`
+`as`   
+    `function crypt (p_str in varchar2, p_key in raw)`
+         `return raw`
+    `as`
+        `l_data    varchar2(255);`
+        `l_datar   raw(255);`
+        `l_retval  raw(255);`
+    `begin`
 
-        `l_data := rpad( p_str, (trunc(length(p_str)/8)+1)*8, chr(0) );  `
-        `l_datar := utl_raw.cast_to_raw(l_data);  `
+        `l_data := rpad( p_str, (trunc(length(p_str)/8)+1)*8, chr(0) );`
+        `l_datar := utl_raw.cast_to_raw(l_data);`
         `dbms_obfuscation_toolkit.des3encrypt  (`
-            `input => l_datar, `
-            `key => p_key, `
-            `which => dbms_obfuscation_toolkit.ThreeKeyMode,  `
-            `encrypted_data => l_retval);  `
-            `return l_retval;  `
-         `end;  `
+            `input => l_datar,`
+            `key => p_key,`
+            `which => dbms_obfuscation_toolkit.ThreeKeyMode,`
+            `encrypted_data => l_retval);`
+            `return l_retval;`
+         `end;`
 
-    `function get_key  `
-        `return raw  `
-    `as  `
-        `l_keyr  raw(255);  `
-        `l_seed  varchar2(255);  `
-        `l_seedr raw(255);  `
-    `begin  `
+    `function get_key`
+        `return raw`
+    `as`
+        `l_keyr  raw(255);`
+        `l_seed  varchar2(255);`
+        `l_seedr raw(255);`
+    `begin`
 
-        `l_seed :=  'UpKYrZHeiooBqkvpJHuImXrLOmVzYhgBhJcNLQL'||  'wkKYAhKgoZKnXPDBjcgYPGnfPyQOBAGmtRTJUhXAo';          `
-        `l_seedr := utl_raw.cast_to_raw(l_seed);  `
+        `l_seed :=  'UpKYrZHeiooBqkvpJHuImXrLOmVzYhgBhJcNLQL'||  'wkKYAhKgoZKnXPDBjcgYPGnfPyQOBAGmtRTJUhXAo';`
+        `l_seedr := utl_raw.cast_to_raw(l_seed);`
         `dbms_obfuscation_toolkit.des3GetKey (`
-            `which => dbms_obfuscation_toolkit.ThreeKeyMode,  `
-            `seed => l_seedr,  `
-            `key => l_keyr );  `
-            `return l_keyr;  `
-    `end;  `
+            `which => dbms_obfuscation_toolkit.ThreeKeyMode,`
+            `seed => l_seedr,`
+            `key => l_keyr );`
+            `return l_keyr;`
+    `end;`
 
-    `function dcrypt (p_data in raw, p_key in raw)  `
-        `return varchar2  `
+    `function dcrypt (p_data in raw, p_key in raw)`
+        `return varchar2`
     `as  `
-        `l_data  varchar2(255);  `
-        `l_datar raw(255);  `
-    `begin  `
-        `l_datar := dbms_obfuscation_toolkit.des3decrypt  `
-                         `(input => p_data,  `
-                          `key => p_key,  `
-                          `which => dbms_obfuscation_toolkit.ThreeKeyMode);  `
+        `l_data  varchar2(255);`
+        `l_datar raw(255);`
+    `begin`
+        `l_datar := dbms_obfuscation_toolkit.des3decrypt`
+                         `(input => p_data,`
+                          `key => p_key,`
+                          `which => dbms_obfuscation_toolkit.ThreeKeyMode);`
 
-        `return (substr(utl_raw.cast_to_varchar2(l_datar), 1, instr(utl_raw.cast_to_varchar2(l_datar),chr(0),1)-1));  `
-        `end;  `
+        `return (substr(utl_raw.cast_to_varchar2(l_datar), 1, instr(utl_raw.cast_to_varchar2(l_datar),chr(0),1)-1));`
+        `end;`
 `end crypt_util;`
 
 **-Tạo mới 1 bảng để lưu Key cho từng MaNV**
