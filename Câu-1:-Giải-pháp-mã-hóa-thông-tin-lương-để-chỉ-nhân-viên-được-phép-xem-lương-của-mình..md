@@ -6,7 +6,7 @@
 `function get_key return raw;`
 `end crypt_util;`
 
-** -Tạo thân của package**
+**-Tạo thân của package**
 
  `create or replace package body crypt_util  `
 `as         `
@@ -135,7 +135,7 @@
 
 `grant select on view_nhanviengiaima to nhanvien;`
 
-**-Tạo policy function để thêm điều kiện nhân viên không chức vụ gì là người dùng hiện tại và lấy được ra MaNV của người đã đăng nhập **
+**-Tạo policy function để thêm điều kiện nhân viên không chức vụ gì là người dùng hiện tại và lấy được ra MaNV của người đã đăng nhập**
 
 `create or replace function xem_luongNV (`
 `p_schema varchar2, p_obj varchar2)`
